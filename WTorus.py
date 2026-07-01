@@ -48,8 +48,8 @@ def geoGen_WTorus (
     
     # Применение коэффициентов
     if coefficient:
-        dia_main*=coef(seg_main)
-        dia_minor*=coef(seg_minor)
+        dia_main/=coef(seg_main)
+        dia_minor/=coef(seg_minor)
 
     # Set minimums
     if seg_main < 3:

@@ -53,7 +53,7 @@ def geoGen_WCapsule (
     # Coefficient
     if coefficient:
         coeff_mult=coef(seg_perimeter)
-        diameter*=coeff_mult
+        diameter/=coeff_mult
 
     # Add top and bottom center vertices
     verts.append(Vector((0, 0, 0)))

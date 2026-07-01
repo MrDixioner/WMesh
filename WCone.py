@@ -54,8 +54,8 @@ def geoGen_WCone (
     # Коэффициент
     if coefficient:
         coeff_mult=coef(seg_perimeter)
-        diameter_main*=coeff_mult
-        diameter_top*=coeff_mult
+        diameter_main/=coeff_mult
+        diameter_top/=coeff_mult
 
     # Add top and bottom center vertices
     verts.append(Vector((0, 0, 0)))

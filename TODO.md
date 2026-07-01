@@ -1,4 +1,13 @@
 # Progress
+**1.7.2**
+**RUS**
+- Коэффициенты усадки заменены одной формулой, что позволит применять этот коэффициент для любого количества сегментов в таких объектах, как Капсула, Конус, Окружность, Пружина, Тор и Цилиндр!
+
+**ENG**
+- The shrinkage factors have been replaced with a single formula, allowing you to apply the same factor to any number of segments in objects such as Capsule, Cone, Circle, Spring, Torus, and Cylinder!
+
+---
+
 **1.7.1**
 **RUS**
 - В настройках плагина заменено его название с W_Mesh на WMesh.

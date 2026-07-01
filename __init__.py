@@ -2,7 +2,7 @@ bl_info = {
     "name": "WMesh",
     "category": "Object",
     "author": "Vit Prochazka, MrDixioner",
-    "version": (1, 7, 1),
+    "version": (1, 7, 2),
     "blender": (4, 0, 0),
     "description": "Modify primitives after creation.",
 }

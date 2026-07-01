@@ -40,9 +40,9 @@ def geoGen_WSpring(
     r_sec = dia_section / 2.0
     
     if coefficient:
-        r_bottom *= coef(seg_main)
-        r_top *= coef(seg_main)
-        r_sec *= coef(seg_minor)
+        r_bottom /= coef(seg_main)
+        r_top /= coef(seg_main)
+        r_sec /= coef(seg_minor)
 
     # Ограничения минимумов
     if seg_main < 3:

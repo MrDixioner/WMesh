@@ -1,6 +1,6 @@
 import bpy
 from mathutils import Vector, Quaternion
-from math import pi
+from math import pi, cos
 from typing import List
 
 def bridgeLoops(loop1, loop2, close):
@@ -164,27 +164,4 @@ def subdivide(verts, edges, faces, tris):
     return verts, edges, NewFaces
 
 def coef(segments):
-    """Коэффициенты усадки"""
-    match segments:
-        case 6:
-            return 1.1976
-        case 8:
-            return 1.1111
-        case 10:
-            return 1.0695
-        case 12:
-            return 1.047
-        case 14:
-            return 1.0362
-        case 16:
-            return 1.0256
-        case segments if 18 <= segments < 22:
-            return 1.0204
-        case segments if 22 <= segments < 24:
-            return 1.0152
-        case segments if 24 <= segments < 30:
-            return 1.01
-        case segments if 30 <= segments < 52:
-            return 1.005
-        case segments if segments >= 52:
-            return 1.0
+    return (2+cos((2*pi)/segments))/3   

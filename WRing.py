@@ -59,8 +59,8 @@ def geoGen_WRing (
     # Коэффициент
     if coefficient:
         coeff_mult=coef(seg_perimeter)
-        diameter_out*=coeff_mult
-        diameter_in*=coeff_mult
+        diameter_out/=coeff_mult
+        diameter_in/=coeff_mult
     
     stepAngle = (sector_to - sector_from) / seg_perimeter
     stepDiameter = (diameter_out - diameter_in) / seg_diameter
