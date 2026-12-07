@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "w_mesh_primitives"
-version = "1.7.2"
+version = "1.9.0"
 name = "WMesh"
 tagline = "Modify primitives after creation with subdivision compensation."
 maintainer = "Vit Prochazka, MrDixioner"

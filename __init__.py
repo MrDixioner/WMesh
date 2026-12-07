@@ -2,7 +2,7 @@ bl_info = {
     "name": "WMesh",
     "category": "Object",
     "author": "Vit Prochazka, MrDixioner",
-    "version": (1, 7, 2),
+    "version": (1, 9, 0),
     "blender": (4, 0, 0),
     "description": "Modify primitives after creation.",
 }
@@ -28,6 +28,8 @@ from .WPlane import reg_wPlane, unreg_wPlane, update_wPlane, draw_wPlane_panel
 from .WPyramid import reg_wPyramid, unreg_wPyramid, update_WPyramid, draw_WPyramid_panel
 from .WRing import reg_wRing, unreg_wRing, update_WRing, draw_WRing_panel
 from .WScrew import reg_wScrew, unreg_wScrew, update_WScrew, draw_WScrew_panel
+from .WSlot import reg_wSlot, unreg_wSlot, update_WSlot, draw_WSlot_panel
+from .WArcSlot import reg_wArcSlot, unreg_wArcSlot, update_WArcSlot, draw_WArcSlot_panel
 from .WSphere import reg_wSphere, unreg_wSphere, update_WSphere, draw_WSphere_panel
 from .WSpring import reg_wSpring, unreg_wSpring, update_WSpring, draw_WSpring_panel
 from .WTorus import reg_wTorus, unreg_wTorus, update_WTorus, draw_WTorus_panel
@@ -48,6 +50,8 @@ def WUpdate(self, context):
     if self.wType == "WPYRAMID" : verts, edges, faces = update_WPyramid(self)
     if self.wType == "WRING" : verts, edges, faces = update_WRing(self)
     if self.wType == "WSCREW" : verts, edges, faces = update_WScrew(self)
+    if self.wType == "WSLOT" : verts, edges, faces = update_WSlot(self)
+    if self.wType == "WARCSLOT" : verts, edges, faces = update_WArcSlot(self)
     if self.wType == "WSPHERE" : verts, edges, faces = update_WSphere(self)
     if self.wType == "WSPRING" : verts, edges, faces = update_WSpring(self)
     if self.wType == "WTORUS" : verts, edges, faces = update_WTorus(self)
@@ -74,6 +78,8 @@ class wData(bpy.types.PropertyGroup):
         ('WPLANE', "wPlane", ""),
         ('WPYRAMID', "wPyramid", ""),
         ('WSCREW', "wScrew", ""),
+        ('WSLOT', "wSlot", ""),
+        ('WARCSLOT', "wArcSlot", ""),
         ('WSPHERE', "wSphere", ""),
         ("WSPRING", "wSpring", ""),
         ('WRING', "wRing", ""),
@@ -152,6 +158,39 @@ class wData(bpy.types.PropertyGroup):
         name="Diameter_2",
         description="",
         default=1.0,
+        min=0.0,
+        soft_min=0.0,
+        step=1,
+        unit='LENGTH',
+        update=WUpdate
+    )
+
+    rad_1: FloatProperty(
+        name="Radius_1",
+        description="",
+        default=0.25,
+        min=0.0,
+        soft_min=0.0,
+        step=1,
+        unit='LENGTH',
+        update=WUpdate
+    )
+
+    rad_2: FloatProperty(
+        name="Radius_2",
+        description="",
+        default=0.125,
+        min=0.0,
+        soft_min=0.0,
+        step=1,
+        unit='LENGTH',
+        update=WUpdate
+    )
+
+    rad_3: FloatProperty(
+        name="Radius_3",
+        description="",
+        default=0.1,
         min=0.0,
         soft_min=0.0,
         step=1,
@@ -281,6 +320,17 @@ class WAddMenu(bpy.types.Menu):
         lay_out.operator(operator="mesh.make_wpyramid", icon_value=pcoll["WPyramid"].icon_id)
         lay_out.operator(operator="mesh.make_wring", icon_value=pcoll["WRing"].icon_id)
         lay_out.operator(operator="mesh.make_wscrew", icon_value=pcoll["WScrew"].icon_id)
+        
+        if "WSlot" in pcoll:
+            lay_out.operator(operator="mesh.make_wslot", icon_value=pcoll["WSlot"].icon_id)
+        else:
+            lay_out.operator(operator="mesh.make_wslot", icon='MESH_CAPSULE')
+
+        if "WArcSlot" in pcoll:
+            lay_out.operator(operator="mesh.make_warcslot", icon_value=pcoll["WArcSlot"].icon_id)
+        else:
+            lay_out.operator(operator="mesh.make_warcslot", icon='MESH_TORUS')
+        
         lay_out.operator(operator="mesh.make_wsphere", icon_value=pcoll["WSphere"].icon_id)
         lay_out.operator(operator="mesh.make_wspring", icon_value=pcoll["WSpring"].icon_id)
         lay_out.operator(operator="mesh.make_wtorus", icon_value=pcoll["WTorus"].icon_id)
@@ -328,6 +378,8 @@ class WEditPanel(bpy.types.Panel):
             if WType == 'WPYRAMID': draw_WPyramid_panel(self, context)
             if WType == 'WRING': draw_WRing_panel(self, context)
             if WType == 'WSCREW': draw_WScrew_panel(self, context)
+            if WType == 'WSLOT': draw_WSlot_panel(self, context)
+            if WType == 'WARCSLOT': draw_WArcSlot_panel(self, context)
             if WType == 'WSPHERE': draw_WSphere_panel(self, context)
             if WType == 'WSPRING': draw_WSpring_panel(self, context)
             if WType == 'WTORUS': draw_WTorus_panel(self, context)
@@ -365,6 +417,8 @@ def register():
     reg_wPlane()
     reg_wRing()
     reg_wScrew()
+    reg_wSlot()
+    reg_wArcSlot()
     reg_wSphere()
     reg_wSpring()
     reg_wTorus()
@@ -377,8 +431,7 @@ def register():
         
 def unregister():
     unload_w_icons() # Очищаем память при выключении
-    del bpy.types.Mesh.wData
-    del bpy.types.Scene.refreshWMesh
+    del bpy.types.Mesh.wData    
 
     unreg_wBox()
     unreg_wCapsule()
@@ -387,6 +440,8 @@ def unregister():
     unreg_wPyramid()
     unreg_wRing()
     unreg_wScrew()
+    unreg_wSlot()
+    unreg_wArcSlot()
     unreg_wSphere()
     unreg_wSpring()
     unreg_wTorus()
