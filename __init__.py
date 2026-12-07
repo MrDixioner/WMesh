@@ -320,17 +320,8 @@ class WAddMenu(bpy.types.Menu):
         lay_out.operator(operator="mesh.make_wpyramid", icon_value=pcoll["WPyramid"].icon_id)
         lay_out.operator(operator="mesh.make_wring", icon_value=pcoll["WRing"].icon_id)
         lay_out.operator(operator="mesh.make_wscrew", icon_value=pcoll["WScrew"].icon_id)
-        
-        if "WSlot" in pcoll:
-            lay_out.operator(operator="mesh.make_wslot", icon_value=pcoll["WSlot"].icon_id)
-        else:
-            lay_out.operator(operator="mesh.make_wslot", icon='MESH_CAPSULE')
-
-        if "WArcSlot" in pcoll:
-            lay_out.operator(operator="mesh.make_warcslot", icon_value=pcoll["WArcSlot"].icon_id)
-        else:
-            lay_out.operator(operator="mesh.make_warcslot", icon='MESH_TORUS')
-        
+        lay_out.operator(operator="mesh.make_wslot", icon_value=pcoll["WSlot"].icon_id)
+        lay_out.operator(operator="mesh.make_warcslot", icon_value=pcoll["WArcSlot"].icon_id)
         lay_out.operator(operator="mesh.make_wsphere", icon_value=pcoll["WSphere"].icon_id)
         lay_out.operator(operator="mesh.make_wspring", icon_value=pcoll["WSpring"].icon_id)
         lay_out.operator(operator="mesh.make_wtorus", icon_value=pcoll["WTorus"].icon_id)
